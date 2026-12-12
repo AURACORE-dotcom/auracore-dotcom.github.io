@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.goatcounter.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://gc.zgo.at; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AURA: quantum-safe digital cash, mined on ordinary computers</title>
+<meta name="description" content="AURA is an open-source fork of Bitcoin Core with post-quantum ML-DSA-65 signatures, ML-KEM-768 encrypted connections and CPU mining. 70 million cap, no premine, no sale.">
+<meta name="theme-color" content="#070b14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AURA: quantum-safe digital cash">
+<meta property="og:description" content="A Bitcoin Core fork with post-quantum signatures and CPU mining. 70M cap, no premine, no sale.">
+<meta property="og:image" content="assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="AURA home"><img src="assets/logo.svg" alt="" width="34" height="34">AURA</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#specs">Specs</a>
+      <a href="#mine">Mine</a>
+      <a href="#safety">Safety</a>
+      <a href="#faq">FAQ</a>
+      <a href="http://168.144.112.149/" rel="noopener" data-goatcounter-click="explorer">Explorer</a>
+      <a class="cta" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div>
+      <span class="badge" id="launch"><span class="dot"></span><span id="launch-text">Mainnet opens Monday 14 December 2026, 13:30 UTC (7:00 PM IST)</span></span>
+      <h1 id="hero-title">Digital cash, ready for the <span>quantum era</span>.</h1>
+      <p class="lede">AURA is an open-source fork of Bitcoin Core. Every address is protected by a NIST post-quantum signature, every connection between nodes is quantum-safe encrypted, and anyone can mine it with an ordinary computer.</p>
+      <div class="btns">
+        <a class="btn primary" href="#download">Download AURA</a>
+        <a class="btn" href="mining.html">Start mining</a>
+        <a class="btn" href="https://discord.gg/GDrMeekBqz" rel="noopener" data-goatcounter-click="discord">Join the Discord</a>
+      </div>
+      <ul class="facts">
+        <li>70 million maximum supply</li>
+        <li>No premine, no sale</li>
+        <li>CPU mining (RandomX)</li>
+        <li>Open source</li>
+      </ul>
+    </div>
+    <div class="coin"><img src="assets/logo.svg" alt="The AURA coin: a gold coin with a stylised A and rising rays" width="380" height="380"></div>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="eyebrow">What is AURA</div>
+    <h2 id="about-title">Bitcoin's design, with locks that quantum computers can't pick</h2>
+    <p class="intro">Bitcoin protects coins with elliptic-curve signatures. A large enough quantum computer could forge those. AURA keeps Bitcoin Core's proven design (UTXOs, scripts, the same wallet and node software) and replaces the parts that quantum computers threaten.</p>
+    <div class="grid g4">
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg></div>
+        <h3>Quantum-safe signatures</h3>
+        <p>Every AURA address uses ML-DSA-65, the post-quantum signature standard NIST published as FIPS 204. Old-style ECDSA outputs are refused by consensus, so no coin can be left on a weak address.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.3 11 16.7 7M7.3 13l9.4 4"/></svg></div>
+        <h3>Encrypted connections</h3>
+        <p>Nodes talk over Bitcoin's BIP324 encrypted transport, upgraded with ML-KEM-768 (FIPS 203) in a hybrid key exchange. Recorded traffic stays private even against future quantum computers.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
+        <h3>Mined on ordinary CPUs</h3>
+        <p>Proof of work is RandomX, which runs best on normal processors. A laptop, desktop or small server can mine. No special hardware, no farm needed.</p>
+      </div>
+      <div class="card">
+        <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>A fair start</h3>
+        <p>No premine and no token sale. The first block carries the launch time and a newspaper headline from launch day, so nobody, including the developers, could mine before everyone else.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="specs" class="alt" aria-labelledby="specs-title">
+  <div class="wrap">
+    <div class="eyebrow">The numbers</div>
+    <h2 id="specs-title">Fixed rules, enforced by every node</h2>
+    <p class="intro">Like Bitcoin, the supply schedule is written into the software. No company or person can change it on their own.</p>
+    <div class="split">
+      <table class="specs">
+        <tbody>
+          <tr><th scope="row">Maximum supply</th><td>70,000,000 AURA</td></tr>
+          <tr><th scope="row">Block time</th><td>2.5 minutes<small>Difficulty adjusts every block</small></td></tr>
+          <tr><th scope="row">Block reward</th><td>40 AURA<small>Halves every 875,000 blocks, about every 4.2 years</small></td></tr>
+          <tr><th scope="row">Proof of work</th><td>RandomX (rx/0)<small>CPU-friendly; works with xmrig</small></td></tr>
+          <tr><th scope="row">Signatures</th><td>ML-DSA-65 (NIST FIPS 204)<small>Quantum-safe addresses only, starting <code>aura1z…</code></small></td></tr>
+          <tr><th scope="row">Node connections</th><td>BIP324 + ML-KEM-768 (FIPS 203)</td></tr>
+          <tr><th scope="row">Reward maturity</th><td>400 blocks<small>About 17 hours before mined coins can be spent</small></td></tr>
+          <tr><th scope="row">Premine / sale</th><td>None / none</td></tr>
+          <tr><th scope="row">P2P port</th><td>7333</td></tr>
+        </tbody>
+      </table>
+      <div class="card">
+        <div class="eyebrow">Development fund</div>
+        <h3 style="margin-top:8px">10% of rewards for the first era, held in public</h3>
+        <p>For the first 875,000 blocks (about 4.2 years), 4 AURA of each block's 40 AURA goes to a development fund: 3.5 million AURA in total, 5% of the supply. After that, miners get the full reward.</p>
+        <p>The fund is a 2-of-3 multisig address using ML-DSA-65 keys held by three separate keyholders. Consensus enforces the payment, and every coin in and out is visible on the chain. It is meant to pay for the security audit, the bug bounty, servers and development.</p>
+        <div class="addr" id="devfund">aura1zwgyhn0wngsahglggenwe330lh2z63kdneyq8w8kqugplvjvd8nms5m2uhv</div>
+        <button class="copy" data-copy="devfund">Copy address</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download" aria-labelledby="download-title">
+  <div class="wrap">
+    <div class="eyebrow">Download</div>
+    <h2 id="download-title">Get AURA</h2>
+    <p class="intro">All downloads come from the official GitHub repository. AURA is free and open source; nobody needs to pay or sign up to use it.</p>
+    <div class="grid g2 dl">
+      <div class="card">
+        <h3><img src="assets/logo.svg" alt="" width="26" height="26"> AURA Wallet</h3>
+        <p>A desktop wallet to receive, send and keep AURA. Runs a full node, so it checks every rule itself.</p>
+        <ul>
+          <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE/releases/latest" rel="noopener" data-goatcounter-click="download-wallet-mac">macOS <span>.dmg</span></a></li>
+          <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE/releases/latest" rel="noopener" data-goatcounter-click="download-wallet-windows">Windows <span>setup .exe · 64-bit</span></a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><img src="assets/logo.svg" alt="" width="26" height="26"> AURA Core (node and miner)</h3>
+        <p>The command-line node for servers and miners. One script installs it, starts it and keeps it running.</p>
+        <ul>
+          <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE/releases/latest" rel="noopener" data-goatcounter-click="download-kit-linux">Linux node kit <span>aura-mainnet-kit.zip · x86_64</span></a></li>
+          <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE/releases/latest" rel="noopener" data-goatcounter-click="download-kit-mac">Mac node kit <span>aura-mainnet-mac-kit.zip</span></a></li>
+          <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE" rel="noopener" data-goatcounter-click="source-code">Source code <span>GitHub</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="note warn"><strong>Check before you install.</strong> The builds are not yet code-signed, so macOS and Windows will show a warning the first time you open them. Compare the file's SHA-256 checksum with the one listed on the GitHub release page. If they don't match, delete the file. Only download AURA from <code>github.com/AURACORE-dotcom</code>.</div>
+  </div>
+</section>
+
+<section id="mine" class="alt" aria-labelledby="mine-title">
+  <div class="wrap">
+    <div class="eyebrow">Mining</div>
+    <h2 id="mine-title">Start mining in a few minutes</h2>
+    <p class="intro">Mining keeps the network running and pays newly issued AURA to the miner who finds each block. Fast mining needs about 2.3 GB of free memory; with less it still works, just more slowly.</p>
+    <ol class="steps">
+      <li>
+        <h3>Download the node kit</h3>
+        <p>Get <code>aura-mainnet-kit.zip</code> (Linux) or <code>aura-mainnet-mac-kit.zip</code> (Mac) from the <a href="#download">download section</a>.</p>
+      </li>
+      <li>
+        <h3>Install and start mining</h3>
+        <div class="tabs" role="tablist" aria-label="Operating system">
+          <button role="tab" id="t-linux" aria-selected="true" aria-controls="p-linux">Linux (Ubuntu 22.04+, Debian 12+)</button>
+          <button role="tab" id="t-mac" aria-selected="false" aria-controls="p-mac" tabindex="-1">Mac</button>
+        </div>
+        <div role="tabpanel" id="p-linux" aria-labelledby="t-linux">
+<pre><code>unzip aura-mainnet-kit.zip
+sudo bash aura-mainnet-kit/install.sh --mine --mine-threads 2</code></pre>
+        </div>
+        <div role="tabpanel" id="p-mac" aria-labelledby="t-mac" hidden>
+<pre><code>cd ~/Downloads/aura-mainnet-mac-kit
+bash aura-mac.sh start</code></pre>
+        </div>
+      </li>
+      <li>
+        <h3>Back up your wallet straight away</h3>
+        <p>The installer prints the backup command. Keep the backup and your passphrase in two different safe places, offline. Mined coins can be spent after 400 blocks (about 17 hours).</p>
+      </li>
+    </ol>
+    <div class="btns" style="margin-top:28px">
+      <a class="btn primary" href="mining.html">Read the full mining guide</a>
+      <a class="btn" href="http://168.144.112.149/" rel="noopener" data-goatcounter-click="explorer">Watch blocks on the explorer</a>
+    </div>
+    <div class="note"><strong>Mine solo if you can.</strong> AURA is strongest when hashrate is spread across many independent people. Mining with your own node (built-in miner or xmrig) keeps any single pool from getting too large.</div>
+  </div>
+</section>
+
+<section id="network" aria-labelledby="network-title">
+  <div class="wrap">
+    <div class="eyebrow">Network</div>
+    <h2 id="network-title">See the chain, run a node</h2>
+    <p class="intro">Every node checks every block and every signature for itself. The more people run one, in more countries, the harder AURA is to censor or shut down.</p>
+    <div class="grid g3">
+      <div class="card">
+        <h3>Block explorer</h3>
+        <p>Look up blocks, transactions and addresses, and follow the dev fund.</p>
+        <p><a href="http://168.144.112.149/" rel="noopener" data-goatcounter-click="explorer">168.144.112.149</a></p>
+      </div>
+      <div class="card">
+        <h3>Seed nodes</h3>
+        <p>New nodes find the network through these, on port 7333. They are built into the software, so you don't need to type them.</p>
+        <p class="mono" style="font-size:15px">168.144.112.149<br>165.22.98.157</p>
+      </div>
+      <div class="card">
+        <h3>Community</h3>
+        <p>Questions, help with mining, and announcements.</p>
+        <p><a href="https://discord.gg/GDrMeekBqz" rel="noopener" data-goatcounter-click="discord">Discord</a> · <a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE" rel="noopener">GitHub</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="safety" class="alt" aria-labelledby="safety-title">
+  <div class="wrap">
+    <div class="eyebrow">Stay safe</div>
+    <h2 id="safety-title">Protect your coins</h2>
+    <p class="intro">With AURA you hold your own keys. That means nobody can freeze your coins, and also that nobody can recover them for you.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Do</h3>
+        <ul class="checks">
+          <li><span><strong>Back up your wallet</strong> right after you create it, and keep copies in two places.</span></li>
+          <li><span><strong>Write your passphrase on paper</strong> and store it apart from the backup.</span></li>
+          <li><span><strong>Download only from GitHub</strong> at <code>AURACORE-dotcom</code>, and check the SHA-256 checksum.</span></li>
+          <li><span><strong>Wait for confirmations.</strong> While the network is young, wait 60 confirmations (about 2.5 hours) before treating a large payment as final, and 10 for small ones.</span></li>
+          <li><span><strong>Start small.</strong> Send a small test amount before a large one.</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Never</h3>
+        <ul class="checks x">
+          <li><span><strong>Never share your passphrase, backup or private keys.</strong> No AURA developer, moderator or support person will ever ask for them.</span></li>
+          <li><span><strong>Never store backups in the cloud</strong>, in email, in chat apps or in photos.</span></li>
+          <li><span><strong>Never buy an "AURA presale" or "AURA token".</strong> AURA has no sale, no ICO and no airdrop, and it is not a token on Ethereum, BNB Chain or Solana. Other projects use the name Aura; they are not this one.</span></li>
+          <li><span><strong>Never trust a direct message</strong> offering help, investment returns or "wallet validation". It's a scam.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="status" aria-labelledby="status-title">
+  <div class="wrap">
+    <div class="eyebrow">Honest status</div>
+    <h2 id="status-title">Where AURA stands today</h2>
+    <p class="intro">AURA is young software. We'd rather you know exactly what has and hasn't been done.</p>
+    <div class="grid g3">
+      <div class="card">
+        <h3>Tested in-house</h3>
+        <p>AURA Core runs Bitcoin Core's own test suites, plus AURA-specific fuzzing, attack and consensus tests, and it ran on a public testnet before launch.</p>
+      </div>
+      <div class="card">
+        <h3>Independent audit still to come</h3>
+        <p>No outside firm has audited the AURA changes yet. An audit is the first thing the development fund pays for. Until then, a serious bug is possible and could require an upgrade.</p>
+      </div>
+      <div class="card">
+        <h3>Bug bounty: up to 10,000 AURA</h3>
+        <p>Found a security problem? Report it privately, not in public, through <a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE/security/advisories/new" rel="noopener">GitHub security advisories</a>.</p>
+      </div>
+    </div>
+    <div class="note">AURA is an experiment in open-source software, not an investment. Newly mined coins have no guaranteed value, and nothing on this site is financial advice.</div>
+  </div>
+</section>
+
+<section id="faq" class="alt" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="eyebrow">FAQ</div>
+    <h2 id="faq-title">Common questions</h2>
+    <details>
+      <summary>How is AURA different from Bitcoin?</summary>
+      <p>The code is Bitcoin Core, with four main changes: post-quantum ML-DSA-65 signatures for every address, ML-KEM-768 encrypted node connections, RandomX CPU mining instead of SHA-256 ASICs, and a different schedule (2.5-minute blocks, 70 million cap, 40 AURA reward halving about every 4.2 years).</p>
+    </details>
+    <details>
+      <summary>Why does quantum safety matter now?</summary>
+      <p>Coins can sit at an address for decades. Data and public keys recorded today could be attacked once large quantum computers exist. Starting with quantum-safe keys from block one means there is never a "migration day" when old coins are at risk.</p>
+    </details>
+    <details>
+      <summary>Can I buy AURA?</summary>
+      <p>There is no sale from the project, and the project lists no price. AURA is created by mining. Any website or person selling "AURA presale" or "AURA tokens" in the project's name is not connected to us.</p>
+    </details>
+    <details>
+      <summary>Are transactions bigger than Bitcoin's?</summary>
+      <p>Yes. Post-quantum signatures are larger (an ML-DSA-65 signature is about 3.3 KB), so each block holds fewer payments than a Bitcoin block. That is the price of quantum safety; smaller signature schemes are on the roadmap.</p>
+    </details>
+    <details>
+      <summary>Do I need a powerful computer to mine?</summary>
+      <p>No. Any 64-bit computer can mine. With about 2.3 GB of free memory the miner uses RandomX's fast mode; with less it uses light mode, which is much slower but still works.</p>
+    </details>
+    <details>
+      <summary>Who controls the development fund?</summary>
+      <p>Three keyholders each hold one ML-DSA-65 key, and any spend needs two of the three. The address is public and consensus fixes how much it receives. Everyone can follow it on the explorer.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="34" height="34">AURA</a>
+      <p>Quantum-safe digital cash. Open-source software by the AURA Core developers, built on Bitcoin Core and released under the MIT license.</p>
+      <p class="visitors" id="visitors" hidden><span id="visitors-count">0</span> visitors so far</p>
+      <p class="privacy">Privacy: this site uses GoatCounter for simple visitor statistics. It sets no cookies and stores no personal data.</p>
+    </div>
+    <div>
+      <h4>Use AURA</h4>
+      <ul>
+        <li><a href="#download">Download</a></li>
+        <li><a href="mining.html">Mining guide</a></li>
+        <li><a href="http://168.144.112.149/" rel="noopener" data-goatcounter-click="explorer">Explorer</a></li>
+        <li><a href="#safety">Safety</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE" rel="noopener">GitHub</a></li>
+        <li><a href="https://discord.gg/GDrMeekBqz" rel="noopener" data-goatcounter-click="discord">Discord</a></li>
+        <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE/security/advisories/new" rel="noopener">Report a security issue</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

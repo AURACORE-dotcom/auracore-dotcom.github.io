@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.goatcounter.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://gc.zgo.at; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Mining AURA: the complete guide</title>
+<meta name="description" content="How to mine AURA with the built-in miner, xmrig, or pool software. RandomX CPU mining, 2.5-minute blocks.">
+<meta name="theme-color" content="#070b14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AURA: quantum-safe digital cash">
+<meta property="og:description" content="A Bitcoin Core fork with post-quantum signatures and CPU mining. 70M cap, no premine, no sale.">
+<meta property="og:image" content="assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="AURA home"><img src="assets/logo.svg" alt="" width="34" height="34">AURA</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="./#about">About</a>
+      <a href="./#specs">Specs</a>
+      <a href="mining.html" aria-current="page">Mine</a>
+      <a href="./#safety">Safety</a>
+      <a href="./#faq">FAQ</a>
+      <a href="http://168.144.112.149/" rel="noopener" data-goatcounter-click="explorer">Explorer</a>
+      <a class="cta" href="./#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="page-head"><div class="wrap">
+  <div class="eyebrow">Mining guide</div>
+  <h1>Mining AURA</h1>
+  <p>AURA uses RandomX proof of work, so it is mined on ordinary CPUs. Here is everything from a one-command start to running pool software.</p>
+</div></div>
+<div class="wrap doc">
+<nav class="toc" aria-label="On this page"><ol>
+  <li><a href="#before">Before you start</a></li>
+  <li><a href="#quick">Quick start</a></li>
+  <li><a href="#builtin">Built-in miner</a></li>
+  <li><a href="#xmrig">xmrig (solo)</a></li>
+  <li><a href="#pools">For pool software</a></li>
+  <li><a href="#numbers">Numbers</a></li>
+  <li><a href="#wallet">Keep your coins safe</a></li>
+</ol></nav>
+<article>
+
+<h2 id="before">Before you start</h2>
+<table>
+<thead><tr><th>Way to mine</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>The node's built-in miner</td><td>The simplest start: one computer, nothing else to install</td></tr>
+<tr><td>xmrig through <code>contrib/mining/aura-stratum.py</code></td><td>Faster hashing (xmrig is heavily tuned), and several computers mining for one node</td></tr>
+<tr><td>A pool</td><td>Steadier payouts, once pools exist</td></tr>
+</tbody></table>
+<p>Every block reward must go to a <strong>quantum-safe address</strong> (witness v2, starting <code>aura1z…</code>). Your wallet only makes this kind of address; get one with <code>aura-cli getnewaddress</code>.</p>
+<p><strong>Memory:</strong> fast RandomX mining needs about 2.3 GB of free RAM for its dataset, shared by all mining threads. With less, mining falls back to light mode, which is about 30 times slower.</p>
+
+<h2 id="quick">Quick start with the node kit</h2>
+<h3>Linux (Ubuntu 22.04+ or Debian 12+, x86_64)</h3>
+<pre><code>unzip aura-mainnet-kit.zip
+sudo bash aura-mainnet-kit/install.sh --mine --mine-threads 2</code></pre>
+<p>The installer sets AURA up as a service that starts on boot, creates a wallet and starts mining. It prints the command to back up the wallet: run it right away and copy the backup off the server.</p>
+<h3>Mac</h3>
+<pre><code>cd ~/Downloads/aura-mainnet-mac-kit
+bash aura-mac.sh start      # first start asks for a wallet passphrase
+bash aura-mac.sh status
+bash aura-mac.sh backup     # encrypted backup to ~/AURA-backups</code></pre>
+<p>Download the kits from the <a href="./#download">download section</a>.</p>
+
+<h2 id="builtin">1. The built-in miner</h2>
+<p>Start the node with your address:</p>
+<pre><code>aurad -mineaddress=aura1z... -minethreads=4</code></pre>
+<p>Or switch mining on and off while the node runs:</p>
+<pre><code>aura-cli setmining true aura1z... 4     # address, threads (0 = all cores)
+aura-cli setmining false
+aura-cli getmininginfo                  # "localminer": hashrate, blocks found</code></pre>
+<p>The miner waits until the node is in sync, then mines the node's own block templates: the reward to your address, the dev-fund output (10% of the subsidy in the first era) and the transactions waiting in the mempool. It starts a new block whenever the chain tip changes, and at least every 30 seconds to pick up new transactions. Blocks it finds are added to the chain and announced to peers right away.</p>
+
+<h2 id="xmrig">2. xmrig through your own node (solo)</h2>
+<p><code>contrib/mining/aura-stratum.py</code> speaks the stratum protocol that xmrig uses and builds blocks from your node's templates. It needs only Python 3.</p>
+<pre><code>aurad -rpcuser=USER -rpcpassword=PASS
+python3 contrib/mining/aura-stratum.py --rpcurl http://USER:PASS@127.0.0.1:7332 \
+    --address aura1z... --port 3333
+xmrig -o 127.0.0.1:3333 -a rx/0 -u x -p x</code></pre>
+<p>To mine from other computers on your home network, start the bridge with <code>--bind 0.0.0.0</code> and point their xmrig at this computer's address. The bridge has no passwords, so <strong>never expose it to the internet</strong>.</p>
+<p>Every block found pays your address; the bridge keeps no shares or balances. It checks each found nonce by submitting the block to the node, so it doesn't need RandomX itself.</p>
+
+<h2 id="pools">3. For pool software</h2>
+<p>A pool builds Monero-style stratum jobs from <code>getblocktemplate {"rules":["segwit"]}</code>:</p>
+<ul>
+<li><strong>Coinbase:</strong> height first in the scriptSig (BIP34), then your extranonce. Outputs: the pool's payout (<code>coinbasevalue</code>, which already excludes the dev fund), the dev fund (<code>devfund.script</code> paying exactly <code>devfund.amount</code>; blocks without it are invalid while it is listed), and <code>default_witness_commitment</code> with the 32-byte zero witness reserved value. Every output must be quantum-safe (witness v2, OP_RETURN or pay-to-anchor), or the block is refused with <code>bad-txns-classical-output</code>.</li>
+<li><strong>Header:</strong> version, previous block hash, merkle root, <code>curtime</code>, <code>bits</code>, nonce, serialized as in Bitcoin (80 bytes).</li>
+<li><strong>Job blob:</strong> the RandomX input is header bytes 0-38, then 4 zero bytes for the nonce, then header bytes 39-75. The header's own nonce field (bytes 76-79) moves to byte 39. It is 80 bytes.</li>
+<li><strong>seed_hash:</strong> <code>randomx.key</code> from the template. It changes every week (<code>floor(curtime / 604800)</code>), so a template's key always matches its <code>curtime</code>.</li>
+<li><strong>algo:</strong> <code>rx/0</code>, the standard RandomX parameters.</li>
+<li><strong>Share check:</strong> RandomX of the blob with the miner's nonce at byte 39. Read the 32-byte hash as a little-endian number, as Monero does. It meets the block target when it is at or below the target from <code>bits</code>. xmrig compares the top 64 bits, so send <code>target &gt;&gt; 192</code> (8 bytes, little-endian) for a full-block job.</li>
+<li><strong>Block:</strong> the header with the nonce at bytes 76-79, then the transactions. Submit it with <code>submitblock</code>.</li>
+</ul>
+<p><code>contrib/mining/aura-stratum.py</code> implements all of this in about 300 lines and can serve as a reference; <code>test/functional/feature_aura_stratum.py</code> checks it against a node.</p>
+
+<h2 id="numbers">Numbers</h2>
+<ul>
+<li>Block time is 2.5 minutes, and difficulty adjusts every block.</li>
+<li>The reward is 40 AURA, halving every 875,000 blocks (about 4.2 years). In the first era 4 AURA of each block goes to the dev fund, so the miner gets 36 AURA plus fees.</li>
+<li>Mined coins can be spent after 400 blocks (about 17 hours).</li>
+<li>After the first blocks, difficulty follows the total hashrate of the network.</li>
+</ul>
+
+<h2 id="wallet">Keep your coins safe</h2>
+<ul>
+<li>Back up the wallet right after the first start, and keep the backup and your passphrase in different places, offline.</li>
+<li>Never keep backups in cloud storage, email, chat apps or photos.</li>
+<li>Mine on a server if you like, but spend from your own computer.</li>
+<li>Prefer solo mining with your own node, so no pool grows too large.</li>
+</ul>
+<div class="note">Mining earns newly issued coins, and nothing guarantees they will have any value. Questions? Ask in <a href="https://discord.gg/GDrMeekBqz" rel="noopener" data-goatcounter-click="discord">Discord</a>.</div>
+
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="34" height="34">AURA</a>
+      <p>Quantum-safe digital cash. Open-source software by the AURA Core developers, built on Bitcoin Core and released under the MIT license.</p>
+      <p class="visitors" id="visitors" hidden><span id="visitors-count">0</span> visitors so far</p>
+      <p class="privacy">Privacy: this site uses GoatCounter for simple visitor statistics. It sets no cookies and stores no personal data.</p>
+    </div>
+    <div>
+      <h4>Use AURA</h4>
+      <ul>
+        <li><a href="./#download">Download</a></li>
+        <li><a href="mining.html">Mining guide</a></li>
+        <li><a href="http://168.144.112.149/" rel="noopener" data-goatcounter-click="explorer">Explorer</a></li>
+        <li><a href="./#safety">Safety</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul>
+        <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE" rel="noopener">GitHub</a></li>
+        <li><a href="https://discord.gg/GDrMeekBqz" rel="noopener" data-goatcounter-click="discord">Discord</a></li>
+        <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE/security/advisories/new" rel="noopener">Report a security issue</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
