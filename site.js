@@ -40,6 +40,52 @@
   }
   tick();
 
+  // ---- Live network stats (stats.json refreshed every ~10 min by a GitHub Action) ----
+  var STATS_URL = 'https://raw.githubusercontent.com/AURACORE-dotcom/auracore-dotcom.github.io/stats/stats.json';
+  var live = document.getElementById('live');
+  function fmt(n, d) { return Number(n).toLocaleString('en-US', { maximumFractionDigits: d || 0 }); }
+  function hashFmt(h) {
+    if (!(h > 0)) return '-';
+    var u = ['H/s', 'kH/s', 'MH/s', 'GH/s', 'TH/s'], i = 0;
+    while (h >= 1000 && i < u.length - 1) { h /= 1000; i++; }
+    return fmt(h, h < 10 ? 2 : 1) + ' ' + u[i];
+  }
+  function ago(sec) {
+    var m = Math.max(0, Math.round((Date.now() / 1000 - sec) / 60));
+    return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago';
+  }
+  function setText(id, t) { var el = document.getElementById(id); if (el) el.textContent = t; }
+  function loadStats() {
+    if (!live || !window.fetch) return;
+    fetch(STATS_URL + '?t=' + Math.floor(Date.now() / 60000), { credentials: 'omit', cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (s) {
+        if (!s || typeof s.height !== 'number' || typeof s.issued !== 'number') return;
+        // Before launch the explorer runs the testnet; after launch, mainnet.
+        var test = s.chain !== 'main';
+        if (test && Date.now() >= LAUNCH) return; // after launch only mainnet numbers are shown
+        var unit = test ? ' tAURA' : ' AURA';
+        live.classList.toggle('test', test);
+        setText('live-net', test ? 'Live testnet (test coins, no value)' : 'Live network');
+        setText('live-mined-label', (test ? 'Test AURA' : 'AURA') + ' mined so far');
+        setText('live-mined', fmt(s.issued) + unit);
+        var pct = s.issued / (s.max_supply || 70000000) * 100;
+        var bar = document.getElementById('live-bar');
+        if (bar) bar.style.width = Math.min(100, pct) + '%';
+        var wrap = document.getElementById('live-bar-wrap');
+        if (wrap) wrap.setAttribute('aria-valuenow', pct.toFixed(4));
+        setText('live-pct', (pct < 0.01 ? '<0.01' : fmt(pct, 2)) + '% of the maximum supply' + (test ? ' (testnet)' : ''));
+        setText('live-height', fmt(s.height));
+        setText('live-avg', s.avg_block_seconds ? 'One every ' + fmt(s.avg_block_seconds / 60, 1) + ' min lately' : '');
+        setText('live-hash', hashFmt(s.hashrate));
+        setText('live-upd', 'Updated ' + ago(s.updated));
+        live.hidden = false;
+      })
+      .catch(function () {});
+  }
+  loadStats();
+  setInterval(loadStats, 5 * 60 * 1000);
+
   // ---- OS tabs ----
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   function select(tab) {

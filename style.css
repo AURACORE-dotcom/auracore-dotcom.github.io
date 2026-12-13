@@ -172,3 +172,21 @@ footer p{margin:10px 0 0;max-width:34em}
 .privacy{font-size:13px}
 [hidden]{display:none!important}
 .steps>li,.card,.grid>*,.split>*,.doc>*{min-width:0}
+
+/* Live network stats */
+.live{padding:34px 0;background:#0a1020}
+.live-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.live h2.eyebrow{font-size:13px;margin:0;display:flex;align-items:center;gap:10px}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(95,199,155,.6);animation:pulse 2s infinite}
+.live.test .pulse{background:var(--warn)}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(95,199,155,0)}100%{box-shadow:0 0 0 0 rgba(95,199,155,0)}}
+.live-upd{color:var(--muted);font-size:13px}
+.live-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+@media (max-width:860px){.live-grid{grid-template-columns:1fr 1fr}.stat-wide{grid-column:1/-1}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;min-width:0}
+.stat-label{color:var(--muted);font-size:14px}
+.stat-num{font:700 clamp(24px,3.4vw,34px)/1.2 var(--sans);font-variant-numeric:tabular-nums;color:var(--gold-hi);margin-top:4px;overflow-wrap:anywhere}
+.stat-num small{font-size:15px;font-weight:500;color:var(--muted)}
+.stat-sub{color:var(--muted);font-size:13px;margin-top:6px}
+.bar{height:8px;border-radius:99px;background:#1b2640;overflow:hidden;margin-top:12px}
+.bar span{display:block;height:100%;width:0;min-width:2px;background:linear-gradient(90deg,var(--gold),var(--gold-hi));border-radius:99px;transition:width .8s ease}

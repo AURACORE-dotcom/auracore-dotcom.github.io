@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.goatcounter.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://gc.zgo.at; connect-src https://*.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.goatcounter.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://gc.zgo.at; connect-src https://*.goatcounter.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>AURA: quantum-safe digital cash, mined on ordinary computers</title>
 <meta name="description" content="AURA is an open-source fork of Bitcoin Core with post-quantum ML-DSA-65 signatures, ML-KEM-768 encrypted connections and CPU mining. 70 million cap, no premine, no sale.">
@@ -58,6 +58,25 @@
       </ul>
     </div>
     <div class="coin"><img src="assets/logo.svg" alt="The AURA coin: a gold coin with a stylised A and rising rays" width="380" height="380"></div>
+  </div>
+</section>
+
+<section class="live" id="live" aria-labelledby="live-title" hidden>
+  <div class="wrap">
+    <div class="live-head">
+      <h2 id="live-title" class="eyebrow"><span class="pulse" aria-hidden="true"></span><span id="live-net">Live network</span></h2>
+      <span class="live-upd" id="live-upd"></span>
+    </div>
+    <div class="live-grid">
+      <div class="stat stat-wide">
+        <div class="stat-label" id="live-mined-label">AURA mined so far</div>
+        <div class="stat-num"><span id="live-mined">0</span> <small>of 70,000,000</small></div>
+        <div class="bar" role="progressbar" aria-labelledby="live-mined-label" aria-valuemin="0" aria-valuemax="100" id="live-bar-wrap"><span id="live-bar"></span></div>
+        <div class="stat-sub" id="live-pct"></div>
+      </div>
+      <div class="stat"><div class="stat-label">Blocks</div><div class="stat-num" id="live-height">0</div><div class="stat-sub" id="live-avg"></div></div>
+      <div class="stat"><div class="stat-label">Network hashrate</div><div class="stat-num" id="live-hash">-</div><div class="stat-sub"><a href="http://168.144.112.149/" rel="noopener" data-goatcounter-click="explorer-live">Open the explorer</a></div></div>
+    </div>
   </div>
 </section>
 
