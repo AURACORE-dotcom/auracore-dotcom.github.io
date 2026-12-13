@@ -40,6 +40,7 @@
 <main id="main">
 
 <section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"><span class="grid-lines"></span><span class="orb o1"></span><span class="orb o2"></span><span class="stars"></span></div>
   <div class="wrap">
     <div>
       <span class="badge" id="launch"><span class="dot"></span><span id="launch-text">Mainnet opens Monday 14 December 2026, 13:30 UTC (7:00 PM IST)</span></span>
@@ -57,7 +58,13 @@
         <li>Open source</li>
       </ul>
     </div>
-    <div class="coin"><img src="assets/logo.svg" alt="The AURA coin: a gold coin with a stylised A and rising rays" width="380" height="380"></div>
+    <div class="coin">
+      <span class="halo" aria-hidden="true"></span>
+      <span class="ring r1" aria-hidden="true"></span>
+      <span class="ring r2" aria-hidden="true"><i></i></span>
+      <span class="ring r3" aria-hidden="true"><i></i></span>
+      <img src="assets/logo.svg" alt="The AURA coin: a gold coin with a stylised A and rising rays" width="380" height="380">
+    </div>
   </div>
 </section>
 
@@ -83,7 +90,7 @@
 <section id="about" aria-labelledby="about-title">
   <div class="wrap">
     <div class="eyebrow">What is AURA</div>
-    <h2 id="about-title">Bitcoin's design, with locks that quantum computers can't pick</h2>
+    <h2 id="about-title">Bitcoin's design, with locks that <em>quantum computers</em> can't pick</h2>
     <p class="intro">Bitcoin protects coins with elliptic-curve signatures. A large enough quantum computer could forge those. AURA keeps Bitcoin Core's proven design (UTXOs, scripts, the same wallet and node software) and replaces the parts that quantum computers threaten.</p>
     <div class="grid g4">
       <div class="card">
@@ -113,8 +120,14 @@
 <section id="specs" class="alt" aria-labelledby="specs-title">
   <div class="wrap">
     <div class="eyebrow">The numbers</div>
-    <h2 id="specs-title">Fixed rules, enforced by every node</h2>
+    <h2 id="specs-title">Fixed rules, enforced by <em>every node</em></h2>
     <p class="intro">Like Bitcoin, the supply schedule is written into the software. No company or person can change it on their own.</p>
+    <div class="bignums">
+      <div><b>70M</b><span>maximum supply</span></div>
+      <div><b>2.5<small>min</small></b><span>between blocks</span></div>
+      <div><b>40</b><span>AURA per block, halving every ~4.2 years</span></div>
+      <div><b>0</b><span>premine, presale or ICO</span></div>
+    </div>
     <div class="split">
       <table class="specs">
         <tbody>
@@ -172,7 +185,7 @@
 <section id="mine" class="alt" aria-labelledby="mine-title">
   <div class="wrap">
     <div class="eyebrow">Mining</div>
-    <h2 id="mine-title">Start mining in a few minutes</h2>
+    <h2 id="mine-title">Start mining in <em>a few minutes</em></h2>
     <p class="intro">Mining keeps the network running and pays newly issued AURA to the miner who finds each block. Fast mining needs about 2.3 GB of free memory; with less it still works, just more slowly.</p>
     <ol class="steps">
       <li>

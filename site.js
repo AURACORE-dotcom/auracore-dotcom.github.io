@@ -120,6 +120,32 @@
     });
   });
 
+  // ---- Copy buttons on code blocks ----
+  document.querySelectorAll('pre').forEach(function (pre) {
+    if (!navigator.clipboard) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pre-copy'; b.textContent = 'Copy';
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(pre.querySelector('code') ? pre.querySelector('code').textContent : pre.textContent).then(function () {
+        b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+      });
+    });
+    pre.appendChild(b);
+  });
+
+  // ---- Reveal on scroll ----
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var targets = document.querySelectorAll('section:not(.hero) h2, section:not(.hero) .intro, .card, .bignums > div, .steps > li, details, .note, .specs, .stat');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(function (el, i) {
+      el.classList.add('reveal');
+      el.style.transitionDelay = (i % 4) * 70 + 'ms';
+      io.observe(el);
+    });
+  }
+
   // ---- Visitor counter ----
   if (GOATCOUNTER && /^[a-z0-9-]+$/.test(GOATCOUNTER)) {
     var base = 'https://' + GOATCOUNTER + '.goatcounter.com';
