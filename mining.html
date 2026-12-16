@@ -60,10 +60,10 @@
 <thead><tr><th>Way to mine</th><th>Good for</th></tr></thead>
 <tbody>
 <tr><td>The node's built-in miner</td><td>The simplest start: one computer, nothing else to install</td></tr>
-<tr><td>xmrig through <code>contrib/mining/aura-stratum.py</code></td><td>Faster hashing (xmrig is heavily tuned), and several computers mining for one node</td></tr>
+<tr><td>xmrig through <code>contrib/mining/aura-stratum.py</code></td><td>Faster hashing (xmrig is heavily tuned). One rig per bridge for now</td></tr>
 <tr><td>A pool</td><td>Steadier payouts, once pools exist</td></tr>
 </tbody></table>
-<p>Every block reward must go to a <strong>quantum-safe address</strong> (witness v2, starting <code>aura1z…</code>). Your wallet only makes this kind of address; get one with <code>aura-cli getnewaddress</code>.</p>
+<p>Every block reward must go to a <strong>quantum-safe address</strong> (witness v2, starting <code>aura1z…</code>). Get one with <code>aura-cli getnewaddress</code> (with no address type: the old types the wallet can still make are not payable on AURA).</p>
 <p><strong>Memory:</strong> fast RandomX mining needs about 2.3 GB of free RAM for its dataset, shared by all mining threads. With less, mining falls back to light mode, which is about 30 times slower.</p>
 
 <h2 id="quick">Quick start with the node kit</h2>
@@ -93,7 +93,8 @@ aura-cli getmininginfo                  # "localminer": hashrate, blocks found</
 python3 contrib/mining/aura-stratum.py --rpcurl http://USER:PASS@127.0.0.1:7332 \
     --address aura1z... --port 3333
 xmrig -o 127.0.0.1:3333 -a rx/0 -u x -p x</code></pre>
-<p>To mine from other computers on your home network, start the bridge with <code>--bind 0.0.0.0</code> and point their xmrig at this computer's address. The bridge has no passwords, so <strong>never expose it to the internet</strong>.</p>
+<p>To mine from another computer on your home network, start the bridge with <code>--bind 0.0.0.0</code> and point that computer's xmrig at it. The bridge has no passwords, so <strong>never expose it to the internet</strong>.</p>
+<p><strong>One rig per bridge for now.</strong> The bridge gives every connected miner the same job, so two rigs on one bridge repeat each other's work. Run one bridge, on its own <code>--port</code>, per rig. The bridge is tested against a node with a simulated stratum client; tell us in Discord how it works with your xmrig.</p>
 <p>Every block found pays your address; the bridge keeps no shares or balances. It checks each found nonce by submitting the block to the node, so it doesn't need RandomX itself.</p>
 
 <h2 id="pools">3. For pool software</h2>
@@ -136,7 +137,7 @@ xmrig -o 127.0.0.1:3333 -a rx/0 -u x -p x</code></pre>
       <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="34" height="34">AURA</a>
       <p>Quantum-safe digital cash. Open-source software by the AURA Core developers, built on Bitcoin Core and released under the MIT license.</p>
       <p class="visitors" id="visitors" hidden><span id="visitors-count">0</span> visitors so far</p>
-      <p class="privacy">Privacy: this site uses GoatCounter for simple visitor statistics. It sets no cookies and stores no personal data.</p>
+      <p class="privacy">Privacy: this site sets no cookies and collects no visitor data.</p>
     </div>
     <div>
       <h4>Use AURA</h4>

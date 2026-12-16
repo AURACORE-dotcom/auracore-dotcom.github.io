@@ -43,9 +43,9 @@
   <div class="hero-bg" aria-hidden="true"><span class="grid-lines"></span><span class="orb o1"></span><span class="orb o2"></span><span class="stars"></span></div>
   <div class="wrap">
     <div>
-      <span class="badge" id="launch"><span class="dot"></span><span id="launch-text">Mainnet opens Monday 14 December 2026, 13:30 UTC (7:00 PM IST)</span></span>
+      <span class="badge" id="launch"><span class="dot"></span><span id="launch-text">Mainnet is live: mining opened 14 December 2026</span></span>
       <h1 id="hero-title">Digital cash, ready for the <span>quantum era</span>.</h1>
-      <p class="lede">AURA is an open-source fork of Bitcoin Core. Every address is protected by a NIST post-quantum signature, every connection between nodes is quantum-safe encrypted, and anyone can mine it with an ordinary computer.</p>
+      <p class="lede">AURA is an open-source fork of Bitcoin Core. Every address is protected by a NIST post-quantum signature, nodes encrypt their connections with a post-quantum hybrid key exchange, and anyone can mine it with an ordinary computer.</p>
       <div class="btns">
         <a class="btn primary" href="#download">Download AURA</a>
         <a class="btn" href="mining.html">Start mining</a>
@@ -96,12 +96,12 @@
       <div class="card">
         <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.5"/></svg></div>
         <h3>Quantum-safe signatures</h3>
-        <p>Every AURA address uses ML-DSA-65, the post-quantum signature standard NIST published as FIPS 204. Old-style ECDSA outputs are refused by consensus, so no coin can be left on a weak address.</p>
+        <p>Every AURA address uses ML-DSA-65, the post-quantum signature standard NIST published as FIPS 204. Old-style ECDSA and Schnorr outputs are refused by consensus, so no coin can be paid to a key a quantum computer could break.</p>
       </div>
       <div class="card">
         <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.3 11 16.7 7M7.3 13l9.4 4"/></svg></div>
         <h3>Encrypted connections</h3>
-        <p>Nodes talk over Bitcoin's BIP324 encrypted transport, upgraded with ML-KEM-768 (FIPS 203) in a hybrid key exchange. Recorded traffic stays private even against future quantum computers.</p>
+        <p>AURA nodes talk over Bitcoin's BIP324 encrypted transport, upgraded with ML-KEM-768 (FIPS 203) in a hybrid key exchange, so recorded traffic between them stays private even against a future quantum computer. Like Bitcoin, connections are not authenticated, and old unencrypted connections are still accepted from software that can't encrypt.</p>
       </div>
       <div class="card">
         <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div>
@@ -134,7 +134,7 @@
           <tr><th scope="row">Maximum supply</th><td>70,000,000 AURA</td></tr>
           <tr><th scope="row">Block time</th><td>2.5 minutes<small>Difficulty adjusts every block</small></td></tr>
           <tr><th scope="row">Block reward</th><td>40 AURA<small>Halves every 875,000 blocks, about every 4.2 years</small></td></tr>
-          <tr><th scope="row">Proof of work</th><td>RandomX (rx/0)<small>CPU-friendly; works with xmrig</small></td></tr>
+          <tr><th scope="row">Proof of work</th><td>RandomX (rx/0)<small>CPU-friendly; xmrig through the solo stratum bridge</small></td></tr>
           <tr><th scope="row">Signatures</th><td>ML-DSA-65 (NIST FIPS 204)<small>Quantum-safe addresses only, starting <code>aura1z…</code></small></td></tr>
           <tr><th scope="row">Node connections</th><td>BIP324 + ML-KEM-768 (FIPS 203)</td></tr>
           <tr><th scope="row">Reward maturity</th><td>400 blocks<small>About 17 hours before mined coins can be spent</small></td></tr>
@@ -162,7 +162,7 @@
     <div class="grid g2 dl">
       <div class="card">
         <h3><img src="assets/logo.svg" alt="" width="26" height="26"> AURA Wallet</h3>
-        <p>A desktop wallet to receive, send and keep AURA. Runs a full node, so it checks every rule itself.</p>
+        <p>A desktop wallet to receive, send and keep AURA. Runs a full node, so it checks every rule itself. <strong>Coming with AURA Core v1.0.1</strong>: the links open the release page, and the installers appear there once v1.0.1 is out.</p>
         <ul>
           <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE/releases/latest" rel="noopener" data-goatcounter-click="download-wallet-mac">macOS <span>.dmg</span></a></li>
           <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE/releases/latest" rel="noopener" data-goatcounter-click="download-wallet-windows">Windows <span>setup .exe · 64-bit</span></a></li>
@@ -178,7 +178,7 @@
         </ul>
       </div>
     </div>
-    <div class="note warn"><strong>Check before you install.</strong> The builds are not yet code-signed, so macOS and Windows will show a warning the first time you open them. Compare the file's SHA-256 checksum with the one listed on the GitHub release page. If they don't match, delete the file. Only download AURA from <code>github.com/AURACORE-dotcom</code>.</div>
+    <div class="note warn"><strong>Check before you install.</strong> The builds are not yet code-signed, so macOS and Windows will show a warning the first time you open them. Compare the file's SHA-256 checksum with the one in the GitHub release notes. If they don't match, delete the file. Only download AURA from <code>github.com/AURACORE-dotcom</code>.</div>
   </div>
 </section>
 
@@ -228,7 +228,7 @@ bash aura-mac.sh start</code></pre>
     <div class="grid g3">
       <div class="card">
         <h3>Block explorer</h3>
-        <p>Look up blocks, transactions and addresses, and follow the dev fund.</p>
+        <p>Look up blocks and transactions, and watch every block pay the dev fund. Address search is coming.</p>
         <p><a href="http://168.144.112.149/" rel="noopener" data-goatcounter-click="explorer">168.144.112.149</a></p>
       </div>
       <div class="card">
@@ -286,7 +286,7 @@ bash aura-mac.sh start</code></pre>
       </div>
       <div class="card">
         <h3>Independent audit still to come</h3>
-        <p>No outside firm has audited the AURA changes yet. An audit is the first thing the development fund pays for. Until then, a serious bug is possible and could require an upgrade.</p>
+        <p>No outside firm has audited the AURA changes yet. We plan to pay for one from the development fund once its first coins can be spent. Until then, a serious bug is possible and could require an upgrade.</p>
       </div>
       <div class="card">
         <h3>Bug bounty: up to 10,000 AURA</h3>
@@ -336,7 +336,7 @@ bash aura-mac.sh start</code></pre>
       <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="34" height="34">AURA</a>
       <p>Quantum-safe digital cash. Open-source software by the AURA Core developers, built on Bitcoin Core and released under the MIT license.</p>
       <p class="visitors" id="visitors" hidden><span id="visitors-count">0</span> visitors so far</p>
-      <p class="privacy">Privacy: this site uses GoatCounter for simple visitor statistics. It sets no cookies and stores no personal data.</p>
+      <p class="privacy">Privacy: this site sets no cookies and collects no visitor data.</p>
     </div>
     <div>
       <h4>Use AURA</h4>
