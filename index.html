@@ -173,10 +173,11 @@
       </div>
       <div class="card">
         <h3><img src="assets/logo.svg" alt="" width="26" height="26"> AURA Core (node and miner)</h3>
-        <p>The command-line node for servers and miners. One script installs it, starts it and keeps it running.</p>
+        <p>The command-line node for servers and miners. One script installs it, starts it and keeps it running. On Windows, a small kit mines with the AURA Wallet app instead.</p>
         <ul>
           <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE/releases/download/mainnet-v1.0/aura-mainnet-kit.zip" rel="noopener" data-goatcounter-click="download-kit-linux">Linux node kit <span>aura-mainnet-kit.zip · x86_64</span></a></li>
           <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE/releases/download/mainnet-v1.0/aura-mainnet-mac-kit.zip" rel="noopener" data-goatcounter-click="download-kit-mac">Mac node kit <span>aura-mainnet-mac-kit.zip</span></a></li>
+          <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE/raw/96240b649505c10049b442fa3ec3a72cfa3f328c/contrib/mainnet/windows/AURA-mining-windows.zip" rel="noopener" data-goatcounter-click="download-mining-windows">Windows mining kit <span>.zip · needs AURA Wallet</span></a></li>
           <li><a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE" rel="noopener" data-goatcounter-click="source-code">Source code <span>GitHub</span></a></li>
         </ul>
       </div>
@@ -192,14 +193,15 @@
     <p class="intro">Mining keeps the network running and pays newly issued AURA to the miner who finds each block. Fast mining needs about 2.3 GB of free memory; with less it still works, just more slowly.</p>
     <ol class="steps">
       <li>
-        <h3>Download the node kit</h3>
-        <p>Get <code>aura-mainnet-kit.zip</code> (Linux) or <code>aura-mainnet-mac-kit.zip</code> (Mac) from the <a href="#download">download section</a>.</p>
+        <h3>Download</h3>
+        <p>Get <code>aura-mainnet-kit.zip</code> (Linux) or <code>aura-mainnet-mac-kit.zip</code> (Mac) from the <a href="#download">download section</a>. On Windows, get AURA Wallet and the Windows mining kit there.</p>
       </li>
       <li>
         <h3>Install and start mining</h3>
         <div class="tabs" role="tablist" aria-label="Operating system">
           <button role="tab" id="t-linux" aria-selected="true" aria-controls="p-linux">Linux (Ubuntu 22.04+, Debian 12+)</button>
           <button role="tab" id="t-mac" aria-selected="false" aria-controls="p-mac" tabindex="-1">Mac</button>
+          <button role="tab" id="t-windows" aria-selected="false" aria-controls="p-windows" tabindex="-1">Windows 10 / 11</button>
         </div>
         <div role="tabpanel" id="p-linux" aria-labelledby="t-linux">
 <pre><code>unzip aura-mainnet-kit.zip
@@ -209,10 +211,13 @@ sudo bash aura-mainnet-kit/install.sh --mine --mine-threads 2</code></pre>
 <pre><code>cd ~/Downloads/aura-mainnet-mac-kit
 bash aura-mac.sh start</code></pre>
         </div>
+        <div role="tabpanel" id="p-windows" aria-labelledby="t-windows" hidden>
+          <p>Install AURA Wallet, unzip the mining kit, then double-click <strong>Mine AURA</strong>. It opens your wallet, waits until it is in sync and mines into it. Press Q to stop. <a href="mining.html#windows">Step by step</a></p>
+        </div>
       </li>
       <li>
         <h3>Back up your wallet straight away</h3>
-        <p>The installer prints the backup command. Keep the backup and your passphrase in two different safe places, offline. Mined coins can be spent after 400 blocks (about 17 hours).</p>
+        <p>The installer prints the backup command. On Windows, use File &gt; Backup Wallet in the app. Keep the backup and your passphrase in two different safe places, offline. Mined coins can be spent after 400 blocks (about 17 hours).</p>
       </li>
     </ol>
     <div class="btns" style="margin-top:28px">

@@ -49,6 +49,7 @@
 <nav class="toc" aria-label="On this page"><ol>
   <li><a href="#before">Before you start</a></li>
   <li><a href="#quick">Quick start</a></li>
+  <li><a href="#windows">Windows</a></li>
   <li><a href="#builtin">Built-in miner</a></li>
   <li><a href="#xmrig">xmrig (solo)</a></li>
   <li><a href="#pools">For pool software</a></li>
@@ -79,6 +80,19 @@ bash aura-mac.sh start      # first start asks for a wallet passphrase
 bash aura-mac.sh status
 bash aura-mac.sh backup     # encrypted backup to ~/AURA-backups</code></pre>
 <p>Download the kits from the <a href="./#download">download section</a>.</p>
+
+<h2 id="windows">Windows 10 and 11</h2>
+<p>AURA Wallet for Windows has the miner built in. The mining kit starts it with a double-click, and the coins go straight into your wallet.</p>
+<ol>
+  <li>Download and install <a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE/releases/download/v1.0.1/aura-wallet-win64-setup.exe" rel="noopener" data-goatcounter-click="download-wallet-windows">AURA Wallet for Windows</a>.</li>
+  <li>Download the <a href="https://github.com/AURACORE-dotcom/A.U.R.A-CORE/raw/96240b649505c10049b442fa3ec3a72cfa3f328c/contrib/mainnet/windows/AURA-mining-windows.zip" rel="noopener" data-goatcounter-click="download-mining-windows">Windows mining kit</a>, then right-click the zip and choose <strong>Extract All</strong>.</li>
+  <li>Double-click <strong>Mine AURA</strong>. It opens AURA Wallet. The first time, choose <strong>Create a new wallet</strong> in the app, encrypt it and write the passphrase on paper.</li>
+  <li>It waits until all blocks are downloaded, then asks how many CPU threads to use. Press Enter for half of them.</li>
+  <li>Back up right away with <strong>File &gt; Backup Wallet</strong>.</li>
+</ol>
+<p>Press Q in the mining window to stop, or close AURA Wallet. The window shows your speed and how long a block takes on average. You mine on your own, so you earn nothing until you find a block.</p>
+<p>The files aren't code-signed yet, so Windows may warn you, and some antivirus programs flag any mining software. The kit contains no miner: it is two short text files you can read in Notepad. SHA-256 of the kit:</p>
+<pre><code>893b10d35ea67fa373728f25a0cd9344e425dfd12fc95fa371e5a0370498046b</code></pre>
 
 <h2 id="builtin">1. The built-in miner</h2>
 <p>Start the node with your address:</p>
