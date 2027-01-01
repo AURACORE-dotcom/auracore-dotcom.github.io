@@ -283,3 +283,5 @@ footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;back
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:140px;background:linear-gradient(180deg,transparent,var(--bg));pointer-events:none}
+.dl li .soon{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);background:transparent;cursor:default}
+.dl li .soon span{font-size:14px}
